@@ -1,12 +1,33 @@
 package com.example.employees.model;
+
+import jakarta.persistence.*;
+import jakarta.validation.constraints.*;
+
+@Entity
 public class Employee {
 
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @NotBlank(message = "Full name is required")
     private String fullName;
+
+    @Min(value = 18, message = "Age must be at least 18")
+    @Max(value = 70, message = "Age must be at most 70")
     private int age;
+
+    @Min(value = 0, message = "Years of experience cannot be negative")
     private int yearsOfExperience;
+
+    @Positive(message = "Salary must be positive")
     private double salary;
 
     public Employee() {
+    }
+
+    public Long getId() {
+        return id;
     }
 
     public String getFullName() {
